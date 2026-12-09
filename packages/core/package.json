@@ -99,7 +99,7 @@
     }
   },
   "devDependencies": {
-    "@fastify/cookie": "^9.3.1",
+    "@fastify/cookie": "^11.0.0",
     "@nestjs/authentication": "1.0.0",
     "@nestjs/authorization": "1.0.0",
     "@nestjs/common": "^12.2.0",
