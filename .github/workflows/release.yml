@@ -282,7 +282,7 @@ jobs:
           # why this repo has six packages live and zero tags for any of them.
           #
           # `--access public` is not lost with the flag: .changeset/config.json sets it.
-          publish: pnpm release
+          publish-script: pnpm release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Deliberately no NODE_AUTH_TOKEN, and no NPM_TOKEN either: publish auth is npm
