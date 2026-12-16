@@ -1,12 +1,12 @@
 import { Injectable } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import { describe, expect, it } from 'vitest';
+import type { InertiaModuleOptions, InertiaOptionsFactory } from '../src/index.js';
 import {
   INERTIA_MODULE_OPTIONS,
   InertiaModule,
   InvalidInertiaConfigException,
 } from '../src/index.js';
-import type { InertiaModuleOptions, InertiaOptionsFactory } from '../src/index.js';
 
 describe('InertiaModule.forRootAsync — useFactory', () => {
   it('resolves options via factory function', async () => {

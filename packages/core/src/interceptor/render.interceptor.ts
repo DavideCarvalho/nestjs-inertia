@@ -6,7 +6,7 @@ import {
   type NestInterceptor,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { EMPTY, type Observable, from, of } from 'rxjs';
+import { from, type Observable, of } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
 import { INERTIA_RENDER_COMPONENT } from '../decorator/inertia.decorator.js';
 import { InertiaServiceNotAvailableException } from '../errors/exceptions.js';

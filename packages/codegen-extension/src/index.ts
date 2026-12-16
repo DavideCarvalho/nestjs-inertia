@@ -1,6 +1,6 @@
 import type { CodegenExtension, EmittedFile } from '@dudousxd/nestjs-codegen/extension';
 import { buildPageExcludesFile } from './page-excludes.js';
-import { type SharedPropsSource, buildSharedFile } from './shared-props.js';
+import { buildSharedFile, type SharedPropsSource } from './shared-props.js';
 
 export type { SharedPropsSource } from './shared-props.js';
 

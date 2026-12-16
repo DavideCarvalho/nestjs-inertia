@@ -3,7 +3,6 @@ import type { InertiaPages, RegistryRoutes } from '@dudousxd/nestjs-inertia';
 import { router, usePoll } from '@inertiajs/react';
 import { type RouteResolver, runPrefetchRoute } from '../shared/prefetch-route.js';
 import type {
-  CacheFor,
   PollControlOptions,
   PrefetchRouteOptions,
   TypedPollOptions,

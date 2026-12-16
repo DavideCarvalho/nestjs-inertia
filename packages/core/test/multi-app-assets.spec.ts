@@ -19,7 +19,7 @@ import { InertiaModule } from '../src/index.js';
 import { type DirectiveContext, processDirectives } from '../src/shell/directives.js';
 import { FileBasedShellRenderer } from '../src/shell/file-shell.renderer.js';
 import type { ShellRenderer } from '../src/shell/shell.js';
-import { INERTIA_ASSET_VERSION, featureToken } from '../src/tokens.js';
+import { featureToken, INERTIA_ASSET_VERSION } from '../src/tokens.js';
 
 const manifest: Manifest = {
   'inertia/app/client.tsx': { file: 'assets/client-abc.js', css: ['assets/client-def.css'] },

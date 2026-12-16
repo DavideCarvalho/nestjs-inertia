@@ -12,7 +12,9 @@
   "bugs": {
     "url": "https://github.com/DavideCarvalho/nestjs-inertia/issues"
   },
-  "keywords": ["tanstack-intent"],
+  "keywords": [
+    "tanstack-intent"
+  ],
   "author": "Davi Carvalho <davi@goflip.ai>",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -83,7 +85,9 @@
       }
     }
   },
-  "sideEffects": ["**/*.svelte"],
+  "sideEffects": [
+    "**/*.svelte"
+  ],
   "files": [
     "dist",
     "src/svelte/Link.svelte",
@@ -103,14 +107,14 @@
   "peerDependencies": {
     "@dudousxd/nestjs-inertia": "workspace:^",
     "@inertiajs/react": "^2.0.0 || ^3.0.0",
+    "@inertiajs/svelte": "^3.0.0",
     "@inertiajs/vue3": "^2.0.0 || ^3.0.0",
     "@nestjs/common": "^10.0.0 || ^11.0.0 || ^12.0.0",
     "@tanstack/query-core": "^5.0.0",
     "react": "^18.0.0 || ^19.0.0",
-    "vue": "^3.4.0",
-    "@inertiajs/svelte": "^3.0.0",
     "svelte": "^5.0.0",
-    "zod": "^3.22.0"
+    "vue": "^3.4.0",
+    "zod": "^3.22.0 || ^4.0.0"
   },
   "peerDependenciesMeta": {
     "@tanstack/query-core": {
@@ -137,30 +141,30 @@
   },
   "devDependencies": {
     "@dudousxd/nestjs-inertia": "workspace:*",
-    "@inertiajs/react": "^3.2.0",
-    "@nestjs/common": "^12.2.0",
-    "@tanstack/query-core": "^5.103.1",
-    "@testing-library/jest-dom": "^6.9.1",
-    "@testing-library/react": "^16.3.2",
-    "@types/node": "^24.19.2",
-    "@types/react": "19.3.0",
+    "@inertiajs/react": "^3.11.0",
+    "@inertiajs/svelte": "^3.11.0",
+    "@inertiajs/vue3": "^3.11.0",
+    "@nestjs/common": "^12.7.1",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@tanstack/query-core": "^5.108.7",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/svelte": "^5.4.2",
+    "@types/node": "^26.6.12",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "@vitejs/plugin-react": "^4.3.0",
-    "jsdom": "^29.1.1",
-    "react": "^19.3.0",
-    "react-dom": "^19.3.0",
-    "reflect-metadata": "^0.2.0",
-    "typescript": "^5.4.0",
-    "@inertiajs/vue3": "^3.2.0",
-    "@vue/test-utils": "^2.5.1",
-    "@vitejs/plugin-vue": "^5.0.0",
-    "vue": "^3.5.34",
-    "@inertiajs/svelte": "^3.2.0",
-    "@sveltejs/vite-plugin-svelte": "^5.0.0",
-    "@testing-library/svelte": "^5.3.1",
-    "svelte": "^5.57.0",
-    "vitest": "^4.1.8",
-    "zod": "^3.23.0"
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "@vue/test-utils": "^2.6.0",
+    "jsdom": "^31.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "reflect-metadata": "^0.2.2",
+    "svelte": "^5.61.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.47",
+    "zod": "^4.6.7"
   },
   "engines": {
     "node": ">=24"

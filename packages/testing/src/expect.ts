@@ -145,7 +145,7 @@ export class InertiaAssertion {
     const page = this.page();
     const deferred = page.deferredProps ?? {};
     const matchingGroup = group ? deferred[group] : Object.values(deferred).flat();
-    if (!matchingGroup || !matchingGroup.includes(name)) {
+    if (!matchingGroup?.includes(name)) {
       fail(
         `Expected deferred prop "${name}"${group ? ` in group "${group}"` : ''}, got ${JSON.stringify(deferred)}`,
         page,
@@ -332,7 +332,7 @@ export class InertiaAssertion {
   toRenderFullHtml(): this {
     const contentType = this.res.headers['content-type'];
     const ct = Array.isArray(contentType) ? contentType[0] : contentType;
-    if (!ct || !ct.includes('html')) {
+    if (!ct?.includes('html')) {
       throw new Error(`Expected HTML response, got content-type "${ct}"`);
     }
     return this;

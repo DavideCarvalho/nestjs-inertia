@@ -25,12 +25,19 @@ export type {
  * `only` / `except` are keyed by the page's prop names when codegen has set up
  * `InertiaPages`. Returns the native `{ start, stop }` controls.
  */
+type PollControls = { readonly polling: boolean; stop(): void; start(): void };
+
 export function useTypedPoll<K extends keyof InertiaPages = never>(
   interval: number,
   options?: TypedPollOptions<K>,
   pollOptions?: PollControlOptions,
-): ReturnType<typeof usePoll> {
-  return usePoll(
+): PollControls {
+  const runPoll = usePoll as unknown as (
+    interval: number,
+    requestOptions: { only?: string[] | undefined; except?: string[] | undefined },
+    options?: PollControlOptions,
+  ) => PollControls;
+  return runPoll(
     interval,
     {
       only: options?.only as string[] | undefined,

@@ -4,8 +4,8 @@ import { join } from 'node:path';
 import { Injectable } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import { describe, expect, it } from 'vitest';
+import type { InertiaOptionsFactory } from '../src/index.js';
 import { InertiaModule } from '../src/index.js';
-import type { InertiaModuleOptions, InertiaOptionsFactory } from '../src/index.js';
 import { featureToken } from '../src/tokens.js';
 
 describe('InertiaModule.forFeature — shell renderer', () => {

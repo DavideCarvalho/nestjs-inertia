@@ -33,7 +33,7 @@ describe('createFetcher', () => {
     await fetcher.post('/users', { body: { name: 'Alice' } });
     const [, init] = vi.mocked(f).mock.calls[0]!;
     expect(init?.body).toBe(JSON.stringify({ name: 'Alice' }));
-    expect((init?.headers as Record<string, string>)['content-type']).toBe('application/json');
+    expect((init!.headers as Record<string, string>)['content-type']).toBe('application/json');
   });
 
   it('4xx throws ApiHttpError', async () => {
@@ -68,7 +68,7 @@ describe('createFetcher', () => {
     });
     await fetcher.get('/me');
     const [, init] = vi.mocked(f).mock.calls[0]!;
-    expect((init?.headers as Record<string, string>).Authorization).toBe('Bearer tok');
+    expect((init!.headers as Record<string, string>).Authorization).toBe('Bearer tok');
   });
 
   it('onError callback fires on error', async () => {
@@ -126,7 +126,7 @@ describe('createFetcher', () => {
     await fetcher.post('/upload', { body: form });
     const [, init] = vi.mocked(f).mock.calls[0]!;
     expect(init?.body).toBeInstanceOf(FormData);
-    expect((init?.headers as Record<string, string>)['content-type']).toBeUndefined();
+    expect((init!.headers as Record<string, string>)['content-type']).toBeUndefined();
   });
 
   it('throws clearly when globalThis.fetch is undefined and no opts.fetch is provided', async () => {
@@ -172,7 +172,7 @@ describe('createFetcher', () => {
     const fetcher = createFetcher({ fetch: f });
     await fetcher.get('/test');
     const [, init] = vi.mocked(f).mock.calls[0]!;
-    expect((init?.headers as Record<string, string>).accept).toBe('application/json');
+    expect((init!.headers as Record<string, string>).accept).toBe('application/json');
   });
 
   it('does not override accept header from headers()', async () => {
@@ -188,7 +188,7 @@ describe('createFetcher', () => {
     });
     await fetcher.get('/page');
     const [, init] = vi.mocked(f).mock.calls[0]!;
-    expect((init?.headers as Record<string, string>).accept).toBe('text/html');
+    expect((init!.headers as Record<string, string>).accept).toBe('text/html');
   });
 
   it('dynamic headers() call count matches number of requests', async () => {
@@ -235,7 +235,7 @@ describe('fetcher.sse — server-sent events streaming', () => {
     }
     expect(seen).toEqual([1, 2]);
     // accept header negotiates the event-stream content type
-    expect((vi.mocked(f).mock.calls[0]?.[1] as RequestInit).headers).toMatchObject({
+    expect((vi.mocked(f).mock.calls[0]![1] as RequestInit).headers).toMatchObject({
       accept: 'text/event-stream',
     });
   });
@@ -280,7 +280,7 @@ describe('fetcher.sse — server-sent events streaming', () => {
         // unreachable
       }
     }).rejects.toThrow();
-    expect((vi.mocked(f).mock.calls[0]?.[1] as RequestInit).signal).toBe(controller.signal);
+    expect((vi.mocked(f).mock.calls[0]![1] as RequestInit).signal).toBe(controller.signal);
   });
 
   it('throws clearly when no fetch implementation is available', async () => {

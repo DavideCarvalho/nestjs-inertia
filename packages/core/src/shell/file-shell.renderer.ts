@@ -8,9 +8,9 @@ import { processDirectives } from './directives.js';
 import { markServerRendered } from './mark-server-rendered.js';
 import { serializePageData } from './serialize-page.js';
 import {
-  SSR_BODY_SENTINEL,
   type ShellParts,
   type ShellRenderer,
+  SSR_BODY_SENTINEL,
   splitOnSentinel,
 } from './shell.js';
 import type { TemplateEngineAdapter } from './template-engine.adapter.js';

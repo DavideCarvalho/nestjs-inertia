@@ -1,4 +1,4 @@
-import { type ProjectTree, installedVersion } from './tree';
+import { installedVersion, type ProjectTree } from './tree';
 
 export type CheckStatus = 'pass' | 'warn' | 'fail';
 

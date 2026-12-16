@@ -131,7 +131,6 @@ describe('computeAssetVersion', () => {
     } finally {
       if (orig === undefined) {
         process.env.INERTIA_ASSET_VERSION = undefined;
-        // biome-ignore lint/performance/noDelete: restore env to absent
         delete process.env.INERTIA_ASSET_VERSION;
       } else {
         process.env.INERTIA_ASSET_VERSION = orig;
@@ -151,7 +150,6 @@ describe('computeAssetVersion', () => {
     // Empty tmp dir → no package.json → stable fallback unavailable.
     const emptyDir = mkdtempSync(join(tmpdir(), 'nestjs-inertia-nopkg-'));
     try {
-      // biome-ignore lint/performance/noDelete: ensure env source is absent
       delete process.env.INERTIA_ASSET_VERSION;
       _resetRandomFallbackWarning();
       process.chdir(emptyDir);

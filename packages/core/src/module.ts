@@ -2,7 +2,6 @@ import {
   type DynamicModule,
   type ExceptionFilter,
   Inject,
-  Logger,
   type MiddlewareConsumer,
   Module,
   type NestModule,
@@ -11,6 +10,7 @@ import {
   RequestMethod,
 } from '@nestjs/common';
 import { APP_FILTER, APP_INTERCEPTOR, HttpAdapterHost } from '@nestjs/core';
+import type { Manifest } from './asset/version.provider.js';
 import {
   assetVersionProvider,
   computeAssetVersion,
@@ -18,7 +18,6 @@ import {
   manifestProvider,
   scopeAssetVersion,
 } from './asset/version.provider.js';
-import type { Manifest } from './asset/version.provider.js';
 import { InvalidInertiaConfigException } from './errors/exceptions.js';
 import { RedirectInterceptor } from './interceptor/redirect.interceptor.js';
 import { InertiaRenderInterceptor } from './interceptor/render.interceptor.js';
@@ -27,15 +26,15 @@ import { InertiaMiddleware } from './middleware/express.middleware.js';
 import { registerFastifyInertia } from './middleware/fastify.middleware.js';
 import { MethodSpoofMiddleware } from './middleware/method-spoof.middleware.js';
 import { FileBasedShellRenderer } from './shell/file-shell.renderer.js';
-import { DefaultShellRenderer } from './shell/shell.js';
 import type { ShellRenderer } from './shell/shell.js';
+import { DefaultShellRenderer } from './shell/shell.js';
 import { SsrLoaderService } from './ssr/ssr-loader.service.js';
 import {
+  assertScopeNotReserved,
+  featureToken,
   INERTIA_ASSET_VERSION,
   INERTIA_MANIFEST,
   INERTIA_MODULE_OPTIONS,
-  assertScopeNotReserved,
-  featureToken,
 } from './tokens.js';
 import type {
   InertiaFeatureAsyncOptions,
@@ -365,8 +364,6 @@ export class InertiaModule implements NestModule, OnApplicationBootstrap {
       },
     ];
   }
-
-  private readonly logger = new Logger(InertiaModule.name);
 
   constructor(
     @Inject(HttpAdapterHost) private readonly httpAdapterHost: HttpAdapterHost,

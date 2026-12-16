@@ -1,5 +1,5 @@
 import type { InertiaModuleOptions } from '../types.js';
-import { type SpoofableRequest, applyMethodSpoof } from './apply-method-spoof.js';
+import { applyMethodSpoof, type SpoofableRequest } from './apply-method-spoof.js';
 
 interface FastifyHookApp {
   addHook: (event: string, handler: (req: unknown, reply: unknown) => Promise<void> | void) => void;
