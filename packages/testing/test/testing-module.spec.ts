@@ -1,9 +1,8 @@
 import { Inertia } from '@dudousxd/nestjs-inertia';
-import { Controller, Get, type INestApplication, Req } from '@nestjs/common';
+import { Controller, Get, type INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
-import type { Request } from 'express';
 import request from 'supertest';
-import { describe, expect, it } from 'vitest';
+import { describe, it } from 'vitest';
 import { expectInertia } from '../src/expect.js';
 import { InertiaTestingModule } from '../src/testing-module.js';
 

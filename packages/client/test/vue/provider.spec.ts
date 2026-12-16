@@ -14,8 +14,9 @@ import {
 
 // A child component that calls useInertiaRoutes and exposes the result
 const ConsumerComponent = defineComponent({
-  name: 'Consumer',
+  name: 'ConsumerComponent',
   setup() {
+    // biome-ignore lint/correctness/useHookAtTopLevel: called inside Vue setup()
     const resolver = useInertiaRoutes();
     return () => h('span', { 'data-testid': 'resolved' }, resolver('test'));
   },

@@ -11,7 +11,12 @@
   "bugs": {
     "url": "https://github.com/DavideCarvalho/nestjs-inertia/issues"
   },
-  "keywords": ["nestjs", "inertia", "codegen", "extension"],
+  "keywords": [
+    "nestjs",
+    "inertia",
+    "codegen",
+    "extension"
+  ],
   "license": "MIT",
   "author": "Davi Carvalho <davi@goflip.ai>",
   "type": "module",
@@ -25,7 +30,9 @@
     }
   },
   "sideEffects": false,
-  "files": ["dist/"],
+  "files": [
+    "dist/"
+  ],
   "scripts": {
     "prepack": "node ../../scripts/check-package-exports.mjs",
     "build": "tsc -p tsconfig.json --incremental false",
@@ -40,10 +47,10 @@
     "ts-morph": "28.0.0"
   },
   "devDependencies": {
-    "@dudousxd/nestjs-codegen": "0.25.2",
-    "@types/node": "^24.19.2",
-    "typescript": "^5.4.0",
-    "vitest": "^4.1.8"
+    "@dudousxd/nestjs-codegen": "0.32.0",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=24"

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { generateCsrfToken } from '../src/csrf/csrf-token.js';
 import { CsrfGuard } from '../src/csrf/csrf.guard.js';
+import { generateCsrfToken } from '../src/csrf/csrf-token.js';
 import { InvalidCsrfTokenException } from '../src/index.js';
 
 function makeCtx(req: unknown) {

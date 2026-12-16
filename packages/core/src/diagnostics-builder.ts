@@ -1,5 +1,5 @@
 import type { InertiaRenderDiagnostic } from './diagnostics.js';
-import type { PageObject, Props } from './types.js';
+import type { PageObject } from './types.js';
 
 /**
  * Marker-classification metadata that is NOT carried on the page object itself.

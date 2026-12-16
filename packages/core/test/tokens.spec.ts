@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
+  featureToken,
   INERTIA_ASSET_VERSION,
   INERTIA_DEFAULT_SCOPE,
   INERTIA_FEATURE_OPTIONS,
   INERTIA_MANIFEST,
   INERTIA_MODULE_OPTIONS,
-  featureToken,
 } from '../src/tokens.js';
 
 describe('tokens', () => {

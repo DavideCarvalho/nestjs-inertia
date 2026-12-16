@@ -4,7 +4,9 @@ import vue from '@vitejs/plugin-vue';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
-  plugins: [react(), vue(), svelte()],
+  oxc: {
+    decorator: { legacy: true, emitDecoratorMetadata: true },
+  },
   resolve: {
     // Svelte 5 needs the "browser" condition to pick the client build
     // (without it, jsdom gets svelte/index-server.js which throws on mount)
@@ -32,6 +34,9 @@ export default defineConfig({
       },
       {
         // Node-based tests: fetcher, contract, errors, url-builder, etc.
+        oxc: {
+          decorator: { legacy: true, emitDecoratorMetadata: true },
+        },
         test: {
           name: 'node-tests',
           include: [

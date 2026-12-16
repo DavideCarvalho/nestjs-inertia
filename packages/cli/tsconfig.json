@@ -5,8 +5,8 @@
   // shebang/resolution risk for no consumer benefit, so it stays on a plain `tsc` CJS build.
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "module": "CommonJS",
-    "moduleResolution": "Node",
+    "module": "Node16",
+    "moduleResolution": "Node16",
     "outDir": "dist",
     "rootDir": "src",
     "tsBuildInfoFile": ".tsbuildinfo",

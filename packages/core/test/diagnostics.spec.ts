@@ -1,5 +1,5 @@
 import diagnostics_channel from 'node:diagnostics_channel';
-import { type DiagnosticEvent, channelName } from '@dudousxd/nestjs-diagnostics';
+import { channelName, type DiagnosticEvent } from '@dudousxd/nestjs-diagnostics';
 import { Controller, Get, Req } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import type { Request } from 'express';

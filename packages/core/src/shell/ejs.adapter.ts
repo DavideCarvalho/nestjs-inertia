@@ -7,7 +7,11 @@ export const ejsAdapter = createTemplateEngineAdapter<{
   packageName: 'ejs',
   displayName: 'EJS',
   compile(ejs, templateSource, absPath) {
-    const compiled = ejs.compile(templateSource, { filename: absPath, async: false });
+    const compiled = ejs.compile(templateSource, {
+      filename: absPath,
+      async: false,
+      unsafePrototypeLocals: true,
+    });
     return (locals) => compiled(locals);
   },
 });

@@ -1,5 +1,5 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { Inertia, getMarkerKind, getMarkerMeta, getMarkerValue, isMarker } from '../src/markers.js';
+import { describe, expect, it } from 'vitest';
+import { getMarkerKind, getMarkerMeta, getMarkerValue, Inertia, isMarker } from '../src/markers.js';
 
 describe('Inertia markers', () => {
   it('always() wraps a value (function or literal)', () => {

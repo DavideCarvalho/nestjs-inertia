@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { renderDoctorReport, runDoctorChecks } from './doctor';
-import { type Framework, applyInitPlan, nextStepsText, planInit, renderInitPlan } from './init';
+import { applyInitPlan, type Framework, nextStepsText, planInit, renderInitPlan } from './init';
 import { fsTree } from './tree';
 
 const USAGE = `nestjs-inertia — onboarding CLI for @dudousxd/nestjs-inertia

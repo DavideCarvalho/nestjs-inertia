@@ -14,7 +14,7 @@
  * on `clean`, or a stale tsc `.tsbuildinfo`), and `npm pack` happily packs the hole. This makes the
  * hole a hard failure before anything is packed or published.
  */
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -25,7 +25,9 @@ function collectTargets(value, where, out) {
   if (typeof value === 'string') {
     out.push({ where, target: value });
   } else if (Array.isArray(value)) {
-    value.forEach((v, i) => collectTargets(v, `${where}[${i}]`, out));
+    value.forEach((v, i) => {
+      collectTargets(v, `${where}[${i}]`, out);
+    });
   } else if (typeof value === 'object') {
     for (const [key, v] of Object.entries(value))
       collectTargets(v, `${where}[${JSON.stringify(key)}]`, out);

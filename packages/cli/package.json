@@ -12,7 +12,11 @@
   "bugs": {
     "url": "https://github.com/DavideCarvalho/nestjs-inertia/issues"
   },
-  "keywords": ["nestjs", "inertia", "cli"],
+  "keywords": [
+    "nestjs",
+    "inertia",
+    "cli"
+  ],
   "author": "Davi Carvalho <davi@goflip.ai>",
   "type": "commonjs",
   "main": "dist/index.js",
@@ -20,7 +24,11 @@
   "bin": {
     "nestjs-inertia": "dist/bin.js"
   },
-  "files": ["dist", "README.md", "CHANGELOG.md"],
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
+  ],
   "scripts": {
     "prepack": "node ../../scripts/check-package-exports.mjs",
     "build": "tsc -p tsconfig.json --incremental false",
@@ -29,9 +37,9 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "devDependencies": {
-    "@types/node": "^24.19.2",
-    "typescript": "^5.4.0",
-    "vitest": "^4.1.8"
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=24"

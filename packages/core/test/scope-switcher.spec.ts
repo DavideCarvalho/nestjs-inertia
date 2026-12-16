@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import 'reflect-metadata';
-import { Reflector } from '@nestjs/core';
 import type { HttpAdapterHost, ModuleRef } from '@nestjs/core';
+import { Reflector } from '@nestjs/core';
 import { lastValueFrom, of } from 'rxjs';
 import { UseInertia } from '../src/decorator/use-inertia.decorator.js';
 import { InertiaScopeSwitcherInterceptor } from '../src/interceptor/scope-switcher.interceptor.js';

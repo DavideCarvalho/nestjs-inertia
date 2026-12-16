@@ -57,7 +57,7 @@ export function createFetcher(opts: FetcherOptions = {}): Fetcher {
     }
     const url = buildUrl(path, ro, baseUrl);
     const headers: Record<string, string> = { ...getGlobalHeaders(), ...opts.headers?.() };
-    let body: string | FormData | undefined = undefined;
+    let body: string | FormData | undefined;
 
     if (ro.body !== undefined) {
       if (isFormData(ro.body)) {

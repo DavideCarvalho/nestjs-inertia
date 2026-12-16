@@ -1,5 +1,5 @@
 /* v8 ignore next 2 -- import resolution is not a branch */
-import { type ReactNode, createContext, createElement, useContext, useEffect } from 'react';
+import { createContext, createElement, type ReactNode, useContext, useEffect } from 'react';
 import { setGlobalHeaders } from '../fetcher/global-headers.js';
 
 // biome-ignore lint/suspicious/noExplicitAny: must accept the codegen's generic route() signature

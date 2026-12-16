@@ -1,6 +1,7 @@
 /* v8 ignore next -- import resolution is not a branch */
-import { useForm as inertiaUseForm } from '@inertiajs/vue3';
+
 import type { InertiaForm, InertiaPrecognitiveForm } from '@inertiajs/vue3';
+import { useForm as inertiaUseForm } from '@inertiajs/vue3';
 
 export type { InertiaPageProps } from '../shared/deferred-types.js';
 

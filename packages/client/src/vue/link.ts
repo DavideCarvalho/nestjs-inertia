@@ -2,8 +2,8 @@ import type { RegistryRoutes } from '@dudousxd/nestjs-inertia';
 /* v8 ignore next -- import resolution is not a branch */
 import { Link as InertiaLink } from '@inertiajs/vue3';
 import type { QueryClient } from '@tanstack/query-core';
-import { defineComponent, h, ref } from 'vue';
 import type { PropType } from 'vue';
+import { defineComponent, h, ref } from 'vue';
 import { useInertiaRoutes } from './provider.js';
 
 type AnyRoutes = RegistryRoutes;
@@ -65,6 +65,7 @@ export const Link = defineComponent({
     },
   },
   setup(props, { slots, attrs }) {
+    // biome-ignore lint/correctness/useHookAtTopLevel: called inside Vue setup()
     const resolveRoute = useInertiaRoutes();
     const prefetched = ref(false);
 

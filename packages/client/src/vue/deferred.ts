@@ -1,8 +1,8 @@
 import type { InertiaPages } from '@dudousxd/nestjs-inertia';
 /* v8 ignore next 2 -- import resolution is not a branch */
 import { Deferred as InertiaDeferred, WhenVisible as InertiaWhenVisible } from '@inertiajs/vue3';
-import { defineComponent, h } from 'vue';
 import type { PropType } from 'vue';
+import { defineComponent, h } from 'vue';
 import type { DeferredPropKey } from '../shared/deferred-types.js';
 
 export type { DeferredPropKey } from '../shared/deferred-types.js';

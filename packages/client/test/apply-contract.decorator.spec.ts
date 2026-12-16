@@ -3,8 +3,8 @@ import { BadRequestException, Controller, Delete, Get, Patch, Post, Put } from '
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { ApplyContract } from '../src/contract/apply-contract.decorator.js';
-import { ContractValidationPipe } from '../src/contract/contract-validation.pipe.js';
 import { defineContract } from '../src/contract/contract.js';
+import { ContractValidationPipe } from '../src/contract/contract-validation.pipe.js';
 import { CONTRACT_METADATA } from '../src/contract/metadata.js';
 
 const ListUsers = defineContract({

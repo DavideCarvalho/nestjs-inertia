@@ -12,7 +12,11 @@
   "bugs": {
     "url": "https://github.com/DavideCarvalho/nestjs-inertia/issues"
   },
-  "keywords": ["nestjs", "inertia", "testing"],
+  "keywords": [
+    "nestjs",
+    "inertia",
+    "testing"
+  ],
   "author": "Davi Carvalho <davi@goflip.ai>",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -50,8 +54,17 @@
       }
     }
   },
-  "sideEffects": ["./dist/jest.js", "./dist/jest.cjs", "./dist/vitest.js", "./dist/vitest.cjs"],
-  "files": ["dist/", "README.md", "CHANGELOG.md"],
+  "sideEffects": [
+    "./dist/jest.js",
+    "./dist/jest.cjs",
+    "./dist/vitest.js",
+    "./dist/vitest.cjs"
+  ],
+  "files": [
+    "dist/",
+    "README.md",
+    "CHANGELOG.md"
+  ],
   "scripts": {
     "prepack": "node ../../scripts/check-package-exports.mjs",
     "build": "tsup",
@@ -67,18 +80,18 @@
   },
   "devDependencies": {
     "@dudousxd/nestjs-inertia": "workspace:*",
-    "@nestjs/common": "^12.2.0",
-    "@nestjs/core": "^12.2.0",
-    "@nestjs/testing": "^12.2.0",
-    "@nestjs/platform-express": "^12.2.0",
-    "@types/node": "^24.19.2",
-    "@types/supertest": "^6.0.2",
-    "express": "^4.22.2",
+    "@nestjs/common": "^12.7.1",
+    "@nestjs/core": "^12.7.1",
+    "@nestjs/platform-express": "^12.7.1",
+    "@nestjs/testing": "^12.7.1",
+    "@types/node": "^26.6.12",
+    "@types/supertest": "^7.2.1",
+    "express": "^5.3.0",
     "reflect-metadata": "^0.2.2",
-    "rxjs": "^7.8.1",
-    "supertest": "^7.0.0",
-    "typescript": "^5.4.0",
-    "vitest": "^4.1.8"
+    "rxjs": "^7.8.2",
+    "supertest": "^7.3.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=24"

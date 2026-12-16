@@ -1,6 +1,7 @@
 /* v8 ignore next -- import resolution is not a branch */
-import { useForm as inertiaUseForm } from '@inertiajs/react';
+
 import type { InertiaFormProps, InertiaPrecognitiveFormProps } from '@inertiajs/react';
+import { useForm as inertiaUseForm } from '@inertiajs/react';
 
 /**
  * The props of a page as declared by codegen (`InertiaPages[K]`).
