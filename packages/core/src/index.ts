@@ -1,4 +1,4 @@
-export const VERSION = '3.0.1';
+export const VERSION = '3.0.2';
 export type { CsrfGuardOptions } from './csrf/csrf.guard.js';
 export { CsrfGuard } from './csrf/csrf.guard.js';
 export type { CsrfCookieOptions } from './csrf/csrf-cookie.interceptor.js';

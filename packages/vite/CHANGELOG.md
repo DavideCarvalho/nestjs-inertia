@@ -1,5 +1,11 @@
 # Changelog — @dudousxd/nestjs-inertia-vite
 
+## 3.0.2
+
+### Patch Changes
+
+- [#109](https://github.com/DavideCarvalho/nestjs-inertia/pull/109) [`9d27e22`](https://github.com/DavideCarvalho/nestjs-inertia/commit/9d27e22517de5236eb9c82e36db2dfda7eeda656) Thanks [@DavideCarvalho](https://github.com/DavideCarvalho)! - Refresh dependencies to their latest versions and promote every package still at 0.x to 1.0.0.
+
 ## 3.0.1
 
 ### Patch Changes
