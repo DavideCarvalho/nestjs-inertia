@@ -46,6 +46,41 @@ describe('FileBasedShellRenderer', () => {
     expect(html).toContain('<div id="app" data-server-rendered="true">PRE-RENDERED</div>');
   });
 
+  it.each([
+    ['html', '<!doctype html><body>@inertiaHead @inertia</body>'],
+    ['hbs', '<!doctype html><body>{{{inertiaHead}}} {{{inertia}}}</body>'],
+  ])('never serializes the page for a server-rendered body (%s)', async (ext, template) => {
+    // The body already carries the page. Serializing it again was most of an SSR request's cost.
+    const renderer = new FileBasedShellRenderer(makeRoot(template, ext));
+    let serialized = 0;
+    const page = {
+      component: 'Home',
+      props: {
+        list: {
+          toJSON: () => {
+            serialized += 1;
+            return [1];
+          },
+        },
+      },
+      url: '/',
+      version: 'v1',
+    };
+    const render = (body: string | null) =>
+      renderer.render({
+        page,
+        ssr: body === null ? null : { head: ['<title>T</title>'], body },
+        manifest: null,
+        assetVersion: 'v1',
+        ctx: { req: {}, res: {} },
+      });
+
+    expect(await render('<div id="app">SSR</div>')).toContain('SSR</div>');
+    expect(serialized).toBe(0);
+    expect(await render(null)).toContain('"list":[1]');
+    expect(serialized).toBe(1);
+  });
+
   it('does not mark the mount as server-rendered on a CSR (no SSR body) render', async () => {
     const path = makeRoot('<!doctype html><body>@inertia</body>');
     const renderer = new FileBasedShellRenderer(path);
