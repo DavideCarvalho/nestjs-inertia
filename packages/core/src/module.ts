@@ -397,6 +397,7 @@ export class InertiaModule implements NestModule, OnApplicationBootstrap {
           historyEncryptionDefault: this.options.historyEncryption?.default ?? false,
           flashStore: this.options.flashStore,
           diagnostics: this.options.diagnostics,
+          propResolution: this.options.propResolution,
         }));
         // Phase 21: also register method spoof
         const { registerFastifyMethodSpoof } = await import(

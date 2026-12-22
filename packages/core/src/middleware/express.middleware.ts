@@ -35,6 +35,7 @@ export class InertiaMiddleware implements NestMiddleware {
       historyEncryptionDefault: options.historyEncryption?.default ?? false,
       flashStore: options.flashStore,
       diagnostics: options.diagnostics,
+      propResolution: options.propResolution,
     };
   }
 

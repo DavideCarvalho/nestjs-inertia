@@ -77,6 +77,8 @@ export class InertiaScopeSwitcherInterceptor implements NestInterceptor {
         (opts as { historyEncryption?: { default?: boolean } }).historyEncryption?.default ?? false,
       flashStore: (opts as { flashStore?: InertiaModuleOptions['flashStore'] }).flashStore,
       diagnostics: (opts as { diagnostics?: boolean }).diagnostics,
+      propResolution: (opts as { propResolution?: InertiaModuleOptions['propResolution'] })
+        .propResolution,
     };
     const adapter = resolvePlatformAdapter(this.httpAdapterHost);
 

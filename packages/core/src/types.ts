@@ -148,6 +148,13 @@ export interface InertiaModuleOptions {
   autoUpgrade303?: boolean;
   methodSpoofing?: boolean;
   flashStore?: FlashStore;
+  /**
+   * How a render resolves its prop factories. `'parallel'` (the default) starts them all at once.
+   * `'sequential'` runs one at a time, in prop order: choose it when factories share something
+   * that cannot be used concurrently, such as one request-scoped MikroORM `EntityManager` or one
+   * transaction.
+   */
+  propResolution?: 'parallel' | 'sequential';
   /** Hard-disable diagnostics_channel publishing even when a subscriber exists.
    *  Default true. Set false to guarantee no publish in hardened prod. */
   diagnostics?: boolean;

@@ -306,6 +306,64 @@ export interface InertiaServiceDeps {
   historyEncryptionDefault?: boolean;
   flashStore: FlashStore | undefined;
   diagnostics?: boolean | undefined;
+  /** See `InertiaModuleOptions.propResolution`. Default `'parallel'`. */
+  propResolution?: 'parallel' | 'sequential' | undefined;
+}
+
+/** What resolving props adds to the page, for one prop or for all of them. */
+interface PropSink {
+  finalProps: Props;
+  deferredProps: Record<string, string[]>;
+  rescuedProps: string[];
+  mergeProps: string[];
+  deepMergeProps: string[];
+  prependProps: string[];
+  matchPropsOn: Record<string, string | string[]>;
+  onceProps: Record<string, { prop: string; expiresAt: number | null }>;
+  scrollProps: NonNullable<PageObject['scrollProps']>;
+  /** Diagnostics-only marker classification, filled only while a subscriber listens. */
+  optionalKeys: string[];
+  onceKeys: string[];
+  excludedKeys: string[];
+}
+
+function createPropSink(): PropSink {
+  return {
+    finalProps: {},
+    deferredProps: {},
+    rescuedProps: [],
+    mergeProps: [],
+    deepMergeProps: [],
+    prependProps: [],
+    matchPropsOn: {},
+    onceProps: {},
+    scrollProps: {},
+    optionalKeys: [],
+    onceKeys: [],
+    excludedKeys: [],
+  };
+}
+
+/** One sink holding everything the given ones do, in their order. */
+function joinPropSinks(sinks: PropSink[]): PropSink {
+  const all = createPropSink();
+  for (const sink of sinks) {
+    Object.assign(all.finalProps, sink.finalProps);
+    Object.assign(all.matchPropsOn, sink.matchPropsOn);
+    Object.assign(all.onceProps, sink.onceProps);
+    Object.assign(all.scrollProps, sink.scrollProps);
+    for (const [group, keys] of Object.entries(sink.deferredProps)) {
+      all.deferredProps[group] = [...(all.deferredProps[group] ?? []), ...keys];
+    }
+    all.rescuedProps.push(...sink.rescuedProps);
+    all.mergeProps.push(...sink.mergeProps);
+    all.deepMergeProps.push(...sink.deepMergeProps);
+    all.prependProps.push(...sink.prependProps);
+    all.optionalKeys.push(...sink.optionalKeys);
+    all.onceKeys.push(...sink.onceKeys);
+    all.excludedKeys.push(...sink.excludedKeys);
+  }
+  return all;
 }
 
 /**
@@ -413,6 +471,30 @@ export class InertiaService {
       Object.assign(out, resolved);
     }
     return out;
+  }
+
+  /**
+   * Resolve every top-level prop, all at once unless the app asked for one at a time.
+   *
+   * When a factory throws, the others are waited for before its error is: a query still running
+   * after the response has failed would outlive the request that owns its connection. The error
+   * reported is the first in prop order.
+   */
+  private async resolveEntries(
+    entries: Array<[string, unknown]>,
+    resolve: (key: string, value: unknown) => Promise<PropSink>,
+  ): Promise<PropSink[]> {
+    const sinks: PropSink[] = [];
+    if (this.deps.propResolution === 'sequential') {
+      for (const [key, value] of entries) sinks.push(await resolve(key, value));
+      return sinks;
+    }
+    const settled = await Promise.allSettled(entries.map(([key, value]) => resolve(key, value)));
+    for (const outcome of settled) {
+      if (outcome.status === 'rejected') throw outcome.reason;
+      sinks.push(outcome.value);
+    }
+    return sinks;
   }
 
   async render(component: string, props: Props = {}): Promise<void> {
@@ -530,9 +612,6 @@ export class InertiaService {
     const exceptKeys =
       isPartial && exceptHeader ? exceptHeader.split(',').filter(Boolean) : EMPTY_KEYS;
 
-    const finalProps: Props = {};
-    const deferredProps: Record<string, string[]> = {};
-    const rescuedProps: string[] = [];
     const reportRescue = (path: string, err: unknown): void => {
       this.logger.warn(
         `Deferred prop "${path}" failed to resolve and was rescued: ${
@@ -540,46 +619,46 @@ export class InertiaService {
         }`,
       );
     };
-    const mergeProps: string[] = [];
-    const deepMergeProps: string[] = [];
-    const prependProps: string[] = [];
-    const matchPropsOn: Record<string, string | string[]> = {};
-    const onceProps: Record<string, { prop: string; expiresAt: number | null }> = {};
-    const scrollProps: Record<
-      string,
-      {
-        pageName: string;
-        currentPage: unknown;
-        nextPage: unknown;
-        previousPage: unknown;
-        reset: boolean;
-      }
-    > = {};
-
-    // Diagnostics-only marker classification bookkeeping. Only populated when
-    // `diagOn`; the pushes below are cheap no-ops otherwise.
-    const optionalKeys: string[] = [];
-    const onceKeys: string[] = [];
-    const excludedKeys: string[] = [];
     const sharedKeys = diagOn ? Object.keys(sharedProps) : [];
 
-    for (const [key, value] of Object.entries(rawProps)) {
+    // Each entry collects into its own sink, and the sinks are joined in prop order, so what
+    // the page says does not depend on which factory finished first.
+    const resolveEntry = async (key: string, value: unknown): Promise<PropSink> => {
+      const sink = createPropSink();
+      await collectEntry(key, value, sink);
+      return sink;
+    };
+    const collectEntry = async (key: string, value: unknown, sink: PropSink): Promise<void> => {
+      const {
+        finalProps,
+        deferredProps,
+        rescuedProps,
+        mergeProps,
+        deepMergeProps,
+        prependProps,
+        matchPropsOn,
+        onceProps,
+        scrollProps,
+        optionalKeys,
+        onceKeys,
+        excludedKeys,
+      } = sink;
       if (exceptKeys.includes(key) && key !== 'errors') {
         if (diagOn) excludedKeys.push(key);
-        continue;
+        return;
       }
       if (isMarker(value)) {
         const kind = getMarkerKind(value);
         if (kind === 'always') {
           finalProps[key] = await getMarkerValue(value)();
-          continue;
+          return;
         }
         if (kind === 'optional') {
           if (diagOn) optionalKeys.push(key);
           if (keep?.includes(key)) {
             finalProps[key] = await getMarkerValue(value)();
           }
-          continue;
+          return;
         }
         if (kind === 'once') {
           if (diagOn) onceKeys.push(key);
@@ -593,7 +672,7 @@ export class InertiaService {
               finalProps[key] = await getMarkerValue(value)();
               onceProps[onceKey] = { prop: key, expiresAt };
             }
-            continue;
+            return;
           }
           // Full visit: always announce the once prop; resolve its value unless the
           // client reported (via X-Inertia-Except-Once-Props) it already holds a
@@ -602,7 +681,7 @@ export class InertiaService {
           if (!exceptOnceKeys.includes(onceKey)) {
             finalProps[key] = await getMarkerValue(value)();
           }
-          continue;
+          return;
         }
         if (kind === 'defer') {
           const meta = getMarkerMeta(value) as { group: string; rescue?: boolean };
@@ -619,13 +698,13 @@ export class InertiaService {
                 finalProps[key] = await getMarkerValue(value)();
               }
             }
-            continue;
+            return;
           }
           const group = meta.group;
           const existing = deferredProps[group];
           if (existing) existing.push(key);
           else deferredProps[group] = [key];
-          continue;
+          return;
         }
         if (kind === 'merge') {
           const meta = getMarkerMeta(value) as {
@@ -633,7 +712,7 @@ export class InertiaService {
             deep?: boolean;
             prepend?: boolean;
           };
-          if (keep && !keep.includes(key) && key !== 'errors') continue;
+          if (keep && !keep.includes(key) && key !== 'errors') return;
           const resolved = await getMarkerValue(value)();
           finalProps[key] = resolved;
           // Suppress merge metadata if key is in X-Inertia-Reset
@@ -643,11 +722,11 @@ export class InertiaService {
             else mergeProps.push(key);
           }
           if (meta.matchOn !== undefined) matchPropsOn[key] = meta.matchOn;
-          continue;
+          return;
         }
         if (kind === 'scroll') {
           // Like a normal prop on partial reloads: cherry-picked by `keep`.
-          if (keep && !keep.includes(key) && key !== 'errors') continue;
+          if (keep && !keep.includes(key) && key !== 'errors') return;
           const meta = getMarkerMeta(value) as {
             pageName?: string;
             matchOn?: string | string[];
@@ -675,7 +754,7 @@ export class InertiaService {
             if (existing) existing.push(key);
             else deferredProps[group] = [key];
             labelData();
-            continue;
+            return;
           }
 
           const resolved = (await getMarkerValue(value)()) as Record<string, unknown>;
@@ -690,7 +769,7 @@ export class InertiaService {
             reset: isReset,
           };
           labelData();
-          continue;
+          return;
         }
       }
 
@@ -714,7 +793,7 @@ export class InertiaService {
         !hasNestedAlways
       ) {
         if (diagOn) excludedKeys.push(key);
-        continue;
+        return;
       }
 
       let resolved: unknown = value;
@@ -759,7 +838,22 @@ export class InertiaService {
       }
 
       finalProps[key] = resolved;
-    }
+    };
+
+    const {
+      finalProps,
+      deferredProps,
+      rescuedProps,
+      mergeProps,
+      deepMergeProps,
+      prependProps,
+      matchPropsOn,
+      onceProps,
+      scrollProps,
+      optionalKeys,
+      onceKeys,
+      excludedKeys,
+    } = joinPropSinks(await this.resolveEntries(Object.entries(rawProps), resolveEntry));
 
     // Dot-notation unpacking (top-level keys with '.')
     const unpackedProps = unpackDotKeys(finalProps);

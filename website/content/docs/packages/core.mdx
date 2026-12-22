@@ -86,7 +86,7 @@ The same container rule applies elsewhere in the render path:
 - **`undefined` → `null`**: `undefined` values in plain objects, arrays and class instances without a `toJSON` are sent as `null`. Objects with a `toJSON` are left for their `toJSON` to serialize.
 - **Cost**: a prop with no marker inside it, and no dot-path filter on it, is sent as returned, without being copied. When a prop does hold markers, only the containers on the path to them are rebuilt.
 
-Function props and marker factories run one at a time, in key order, so factories that share a request-scoped resource (for example a MikroORM `EntityManager`) never run concurrently. To run independent work in parallel, do it inside one factory with `Promise.all`.
+Function props and marker factories run at the same time, and the page lists them in key order whichever finishes first. When one throws, the render waits for the others and then reports the first failure in key order. If your factories share something that cannot be used concurrently (for example one request-scoped MikroORM `EntityManager`, or one transaction), set `propResolution: 'sequential'` in `InertiaModule.forRoot()` to run them one at a time, in key order. Shared props and the flash store are always read one at a time.
 
 ## Root views and template engines
 
