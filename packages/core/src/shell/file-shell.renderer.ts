@@ -59,9 +59,11 @@ export class FileBasedShellRenderer implements ShellRenderer {
       if (isDev) this.engineRenderer = null; // re-compile on next render
     }
 
-    const pageJson = serializePageData(ctx.page);
     const ssrHead = ctx.ssr?.head.join('\n') ?? '';
     const ssrBody = ctx.ssr?.body != null ? markServerRendered(ctx.ssr.body) : null;
+    // A server-rendered body carries the page itself and replaces the data script, so on those
+    // requests nothing below prints this.
+    const pageJson = ssrBody ? '' : serializePageData(ctx.page);
     const manifest = ctx.manifest as Manifest | null;
 
     if (PLAIN_HTML.has(this.ext)) {

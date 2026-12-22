@@ -185,7 +185,7 @@ describe('diagnostics — zero-cost when off', () => {
   });
 });
 
-describe('diagnostics — XHR page serialized once', () => {
+describe('diagnostics — page serialized once', () => {
   let serializations = 0;
   class Counted {
     toJSON() {
@@ -201,6 +201,27 @@ describe('diagnostics — XHR page serialized once', () => {
       await req.inertia.render('Counted', { value: new Counted(), text: 'héllo' });
     }
   }
+
+  it('measures the HTML page on the JSON its root view printed', async () => {
+    const moduleRef = await Test.createTestingModule({
+      imports: [InertiaModule.forRoot({ version: 'v1' })],
+      controllers: [CountedController],
+    }).compile();
+    const app = moduleRef.createNestApplication();
+    await app.init();
+    try {
+      const events = captureEvents();
+      const xhr = await request(app.getHttpServer()).get('/counted').set('X-Inertia', 'true');
+      serializations = 0;
+      const html = await request(app.getHttpServer()).get('/counted');
+      expect(html.text).toContain('"value":"counted"');
+      expect(serializations).toBe(1);
+      expect(events).toHaveLength(2);
+      expect(events[1]?.pageBytes).toBe(Buffer.byteLength(xhr.text, 'utf8'));
+    } finally {
+      await app.close();
+    }
+  });
 
   it('measures pageBytes on the same string Express sends', async () => {
     const moduleRef = await Test.createTestingModule({

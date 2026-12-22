@@ -13,6 +13,7 @@ import { unpackDotKeys } from './helpers/set-nested.js';
 import { validateLocationUrl } from './helpers/validate-location-url.js';
 import { getMarkerKind, getMarkerMeta, getMarkerValue, isMarker, type Marker } from './markers.js';
 import { markServerRendered } from './shell/mark-server-rendered.js';
+import { pageJsonOf } from './shell/serialize-page.js';
 import type { ShellParts } from './shell/shell.js';
 import type { InertiaPages } from './types/registry.js';
 import type { PageObject, Props, SharedInput, ShellRenderCtx, SsrStreamResult } from './types.js';
@@ -870,9 +871,8 @@ export class InertiaService {
       assetVersion: this.deps.assetVersion,
       ctx: { req: this.req.raw, res: this.res.raw },
     });
-    // SSR/HTML path: publish after `ssr` is known so the flag is accurate. The page
-    // JSON is serialized only inside this guard, keeping cost off the hot path when
-    // no watcher is subscribed.
+    // SSR/HTML path: publish after `ssr` is known so the flag is accurate. The page is
+    // measured only inside this guard, on the JSON the root view printed when it did.
     if (diagOn) {
       publishInertiaRender(
         this.buildRenderDiagnostic(page, sharedKeys, {
@@ -1027,7 +1027,7 @@ export class InertiaService {
         assetVersion: this.deps.assetVersion,
         encryptHistory: meta.encryptHistory,
         clearHistory: this.clearHistoryFlag,
-        pageBytes: meta.pageBytes ?? Buffer.byteLength(JSON.stringify(page), 'utf8'),
+        pageBytes: meta.pageBytes ?? Buffer.byteLength(pageJsonOf(page), 'utf8'),
       },
     );
   }
