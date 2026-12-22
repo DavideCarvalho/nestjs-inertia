@@ -136,6 +136,14 @@ const PARTIAL = {
   'x-inertia-partial-component': 'Users/Index',
   'x-inertia-partial-data': 'title',
 };
+/** Factories that wait as a query does: 5 of 20 ms. */
+const waiting = () =>
+  Object.fromEntries(
+    Array.from({ length: 5 }, (_, index) => [
+      `prop${index}`,
+      () => new Promise((resolve) => setTimeout(resolve, 20, index)),
+    ]),
+  );
 const cases = {
   htmlSmall: [pages.small, {}, null],
   htmlList: [pages.list, {}, null],
@@ -167,6 +175,15 @@ for (const [name, args] of Object.entries(cases)) {
   outputs[name] = await once(...args);
   await measure(name, args, 500);
 }
+const latencies = [];
+for (let round = 0; round < 15; round += 1) {
+  const start = performance.now();
+  await once(waiting, XHR, null);
+  latencies.push(performance.now() - start);
+}
+result.fiveQueries = {
+  latencyMs: Math.round(latencies.sort((a, b) => a - b)[7] * 10) / 10,
+};
 const seen = [];
 inertiaRenderChannel.subscribe((message) => {
   seen[0] = message;
