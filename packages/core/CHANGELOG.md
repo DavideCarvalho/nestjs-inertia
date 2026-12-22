@@ -1,5 +1,11 @@
 # Changelog — @dudousxd/nestjs-inertia
 
+## 3.0.3
+
+### Patch Changes
+
+- [#119](https://github.com/DavideCarvalho/nestjs-inertia/pull/119) [`9518a08`](https://github.com/DavideCarvalho/nestjs-inertia/commit/9518a084c30b00127095858fba5c684a02a62e86) Thanks [@DavideCarvalho](https://github.com/DavideCarvalho)! - Server-rendered responses no longer serialize the page for a data script they never print: with a file root view, the server-rendered body already carries the page. With diagnostics listening (Telescope), an HTML response serializes its page once instead of twice. The bytes sent and the reported `pageBytes` are unchanged.
+
 ## 3.0.2
 
 ### Patch Changes
