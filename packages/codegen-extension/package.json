@@ -48,9 +48,9 @@
   },
   "devDependencies": {
     "@dudousxd/nestjs-codegen": "0.32.0",
-    "@types/node": "^26.6.12",
-    "typescript": "^7.0.2",
-    "vitest": "^5.1.2"
+    "@types/node": "26.6.12",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
   },
   "engines": {
     "node": ">=24"
