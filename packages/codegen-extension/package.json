@@ -44,10 +44,10 @@
     "@inertiajs/react": ">=1.0.0"
   },
   "dependencies": {
-    "ts-morph": "28.0.0"
+    "ts-morph": "29.1.1"
   },
   "devDependencies": {
-    "@dudousxd/nestjs-codegen": "1.0.1",
+    "@dudousxd/nestjs-codegen": "1.0.2",
     "@types/node": "^26.6.12",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
