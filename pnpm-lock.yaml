@@ -173,12 +173,12 @@ importers:
         specifier: '>=1.0.0'
         version: 3.2.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       ts-morph:
-        specifier: 28.0.0
-        version: 28.0.0
+        specifier: 29.1.1
+        version: 29.1.1
     devDependencies:
       '@dudousxd/nestjs-codegen':
-        specifier: 1.0.1
-        version: 1.0.1(@nestjs/common@12.8.0(reflect-metadata@0.2.2)(rxjs@7.8.2))(tsx@4.23.16)(typescript@7.1.2)
+        specifier: 1.0.2
+        version: 1.0.2(@nestjs/common@12.8.0(reflect-metadata@0.2.2)(rxjs@7.8.2))(tsx@4.23.16)(typescript@7.1.2)
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
@@ -646,8 +646,8 @@ packages:
     resolution: {integrity: sha512-ooWCrlZP11i8GImSjTHYHLkvFDP48nS4+204nGb1RiX/WXYHmJA2III9/e2DWVabCESdW7hBAEzHRqUn9OUVvQ==}
     engines: {node: '>=0.1.90'}
 
-  '@dudousxd/nestjs-codegen@1.0.1':
-    resolution: {integrity: sha512-v+PCKzss8EnEuEBJwnx0wUf6z6lpaEaY8lI098FZ1v6AtiHto+wUXYU6yME/piOk+Nb7LyRxR8Ux8xaKNhSjxw==}
+  '@dudousxd/nestjs-codegen@1.0.2':
+    resolution: {integrity: sha512-zdxaIfIgnHIUupSFaVROF+3PA/bJQnM6UcNchriY/hY2GSTYWgtpHrMvggHCMf9XQfgaMtyhlcLxrHSgcA91uw==}
     engines: {node: '>=24'}
     hasBin: true
     peerDependencies:
@@ -1964,8 +1964,8 @@ packages:
   '@tokenizer/token@0.3.0':
     resolution: {integrity: sha512-OvjF+z51L3ov0OyAU0duzsYuvO01PH7x4t6DJx+guahgTnBHkhJdG7soQeTSFLWN3efnHyibZ4Z8l2EuWwJN3A==}
 
-  '@ts-morph/common@0.29.1':
-    resolution: {integrity: sha512-P6hGYQ+taPsxmoY4svs0uFNiaLdOPDE+F5FqTBwoA76x8HmEggQXbEhSo78ZsyrGzUxbQfdr/5P7lHYUHF0r2Q==}
+  '@ts-morph/common@0.30.0':
+    resolution: {integrity: sha512-Hs2ZnPep+xX/q0bVp8kM5pqUuZ6SxEXYN4eSet71lQmTS+ydtMt8/klZfsHC16oGCnErzqyAcrVLK42UmoOJHg==}
 
   '@turbo/darwin-64@2.11.18':
     resolution: {integrity: sha512-BiZA5zR5CTvaRsRb0KsIVNKrAyGffCv6x041VPmv3daolZ0sSfndlm6L2Mcp/nvsmum+JxXjog7C77w+6n18Gw==}
@@ -4564,8 +4564,8 @@ packages:
   ts-interface-checker@0.1.13:
     resolution: {integrity: sha512-Y/arvbn+rrz3JCKl9C4kVNfTfSm2/mEp5FSz5EsZSANGPSlQrpRI5M4PKF+mJnE52jOO90PnPSc3Ur3bTQw0gA==}
 
-  ts-morph@28.0.0:
-    resolution: {integrity: sha512-Wp3tnZ2bzwxyTZMtgWVzXDfm7lB1Drz+y9DmmYH/L702PQhPyVrp3pkou3yIz4qjS14GY9kcpmLiOOMvl8oG1g==}
+  ts-morph@29.1.1:
+    resolution: {integrity: sha512-kMrxKeOU/Uo4lqv6nieSW62h3QjYGT712tt9s/9ipszFbQeG5MFceFi6W1zK8+f3z/mXPmvDZlO/JIgbEYMZfg==}
 
   tslib@2.9.1:
     resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
@@ -5173,13 +5173,13 @@ snapshots:
   '@colors/colors@1.5.0':
     optional: true
 
-  '@dudousxd/nestjs-codegen@1.0.1(@nestjs/common@12.8.0(reflect-metadata@0.2.2)(rxjs@7.8.2))(tsx@4.23.16)(typescript@7.1.2)':
+  '@dudousxd/nestjs-codegen@1.0.2(@nestjs/common@12.8.0(reflect-metadata@0.2.2)(rxjs@7.8.2))(tsx@4.23.16)(typescript@7.1.2)':
     dependencies:
       cac: 7.1.1
       chokidar: 6.0.1
       fast-glob: 3.3.3
       picomatch: 4.0.7
-      ts-morph: 28.0.0
+      ts-morph: 29.1.1
       typescript: 7.1.2
     optionalDependencies:
       '@nestjs/common': 12.8.0(reflect-metadata@0.2.2)(rxjs@7.8.2)
@@ -6173,7 +6173,7 @@ snapshots:
 
   '@tokenizer/token@0.3.0': {}
 
-  '@ts-morph/common@0.29.1':
+  '@ts-morph/common@0.30.0':
     dependencies:
       minimatch: 11.0.31
       path-browserify: 1.0.1
@@ -9174,9 +9174,9 @@ snapshots:
 
   ts-interface-checker@0.1.13: {}
 
-  ts-morph@28.0.0:
+  ts-morph@29.1.1:
     dependencies:
-      '@ts-morph/common': 0.29.1
+      '@ts-morph/common': 0.30.0
       code-block-writer: 13.0.3
 
   tslib@2.9.1: {}
