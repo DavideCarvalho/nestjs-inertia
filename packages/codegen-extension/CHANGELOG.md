@@ -1,5 +1,11 @@
 # @dudousxd/nestjs-inertia-codegen-extension
 
+## 1.0.1
+
+### Patch Changes
+
+- [#122](https://github.com/DavideCarvalho/nestjs-inertia/pull/122) [`788fa4a`](https://github.com/DavideCarvalho/nestjs-inertia/commit/788fa4a6421f8eeb44dfd9ffea07dca01dd1ef43) Thanks [@DavideCarvalho](https://github.com/DavideCarvalho)! - Update `ts-morph` to 29, matching `@dudousxd/nestjs-codegen` 1.0.2.
+
 ## 1.0.0
 
 ### Major Changes
