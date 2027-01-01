@@ -17,7 +17,7 @@ overrides:
   fast-uri@3: ^3.1.7
   fast-uri@4: ^4.1.4
   js-beautify: ^2.1.0
-  js-yaml@4: ^4.3.2
+  js-yaml@4: ^5.0.0
   minimatch@11: ^11.0.25
   multer: '>=2.5.0'
   nanoid@3: 3.3.19
