@@ -5,28 +5,28 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  '@vue/server-renderer': '>=3.5.42'
-  axios: '>=1.18.0'
-  body-parser@2: ^2.4.0
-  brace-expansion: '>=5.0.10'
-  browserslist: '>=4.28.7'
-  compression: '>=1.8.2'
-  cross-spawn@7: ^7.1.2
-  es-toolkit: ^1.53.1
-  esbuild: '>=0.28.1'
-  fast-uri@3: ^3.1.7
-  fast-uri@4: ^4.1.4
-  js-beautify: ^2.1.0
-  js-yaml@4: ^4.3.2
-  minimatch@11: ^11.0.25
-  multer: '>=2.5.0'
+  '@vue/server-renderer': 3.5.49
+  axios: 1.23.0
+  body-parser@2: 2.4.0
+  brace-expansion: 5.1.6
+  browserslist: 4.30.1
+  compression: 1.8.2
+  cross-spawn@7: 7.1.2
+  es-toolkit: 1.54.0
+  esbuild: 0.28.2
+  fast-uri@3: 3.1.9
+  fast-uri@4: 4.2.4
+  js-beautify: 2.1.0
+  js-yaml@4: 4.4.1
+  minimatch@11: 11.0.33
+  multer: 2.5.0
   nanoid@3: 3.3.19
-  next: '>=16.3.6'
-  postcss: '>=8.5.23'
-  proxy-addr: '>=2.0.8'
-  sharp: '>=0.35.5'
-  source-map-js: '>=1.2.2'
-  undici@7: ^7.29.1
+  next: 16.5.3
+  postcss: 8.5.35
+  proxy-addr: 2.0.8
+  sharp: 0.35.6
+  source-map-js: 1.3.0
+  undici@7: 7.30.5
 
 patchedDependencies:
   tsup@9.0.0:
@@ -38,55 +38,55 @@ importers:
   .:
     devDependencies:
       '@arethetypeswrong/cli':
-        specifier: ^0.18.6
+        specifier: 0.18.6
         version: 0.18.6
       '@biomejs/biome':
-        specifier: ^2.6.12
+        specifier: 2.6.12
         version: 2.6.12
       '@changesets/changelog-github':
-        specifier: ^2.0.1
+        specifier: 2.0.1
         version: 2.0.1
       '@changesets/cli':
-        specifier: ^3.2.0
+        specifier: 3.2.0
         version: 3.2.0
       '@dudousxd/nestjs-filter-client':
         specifier: 2.2.1
         version: 2.2.1
       '@swc/core':
-        specifier: ^1.16.32
+        specifier: 1.16.32
         version: 1.16.32(@swc/helpers@0.5.24)
       '@typescript/typescript6':
         specifier: 6.0.2
         version: 6.0.2
       '@vitest/coverage-v8':
-        specifier: ^5.1.2
+        specifier: 5.1.2
         version: 5.1.2(vitest@5.1.2)
       publint:
-        specifier: ^0.3.25
+        specifier: 0.3.25
         version: 0.3.25
       tsup:
-        specifier: ^9.0.0
+        specifier: 9.0.0
         version: 9.0.0(patch_hash=65zqbqu53peawbddwkkn56dxny)(@swc/core@1.16.32(@swc/helpers@0.5.24))(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.1)
       turbo:
-        specifier: ^2.11.18
+        specifier: 2.11.18
         version: 2.11.18
       typescript:
-        specifier: ^7.1.2
+        specifier: 7.1.2
         version: 7.1.2
       vitest:
-        specifier: ^5.1.2
+        specifier: 5.1.2
         version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.3.0(@noble/hashes@2.5.0))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
 
   packages/cli:
     devDependencies:
       '@types/node':
-        specifier: ^26.6.12
+        specifier: 26.6.12
         version: 26.6.12
       typescript:
-        specifier: ^7.1.2
+        specifier: 7.1.2
         version: 7.1.2
       vitest:
-        specifier: ^5.1.2
+        specifier: 5.1.2
         version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.3.0(@noble/hashes@2.5.0))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
 
   packages/client:
@@ -95,34 +95,34 @@ importers:
         specifier: workspace:*
         version: link:../core
       '@inertiajs/react':
-        specifier: ^3.12.0
+        specifier: 3.12.0
         version: 3.12.0(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@inertiajs/svelte':
-        specifier: ^3.12.0
+        specifier: 3.12.0
         version: 3.12.0(svelte@5.64.0)
       '@inertiajs/vue3':
-        specifier: ^3.12.0
+        specifier: 3.12.0
         version: 3.12.0(vue@3.5.48(typescript@7.1.2))
       '@nestjs/common':
-        specifier: ^12.8.0
+        specifier: 12.8.0
         version: 12.8.0(reflect-metadata@0.2.2)(rxjs@7.8.2)
       '@sveltejs/vite-plugin-svelte':
-        specifier: ^7.4.0
+        specifier: 7.4.0
         version: 7.4.0(svelte@5.64.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
       '@tanstack/query-core':
-        specifier: ^5.109.0
+        specifier: 5.109.0
         version: 5.109.0
       '@testing-library/jest-dom':
-        specifier: ^8.0.0
+        specifier: 8.0.0
         version: 8.0.0(@testing-library/dom@10.4.2)(vitest@5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.3.0(@noble/hashes@2.5.0))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)))
       '@testing-library/react':
-        specifier: ^16.3.3
+        specifier: 16.3.3
         version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@testing-library/svelte':
-        specifier: ^5.4.2
+        specifier: 5.4.2
         version: 5.4.2(svelte@5.64.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.3.0(@noble/hashes@2.5.0))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)))
       '@types/node':
-        specifier: ^26.6.12
+        specifier: 26.6.12
         version: 26.6.12
       '@types/react':
         specifier: 19.3.4
@@ -131,40 +131,40 @@ importers:
         specifier: 19.3.0
         version: 19.3.0(@types/react@19.3.4)
       '@vitejs/plugin-react':
-        specifier: ^6.4.0
+        specifier: 6.4.0
         version: 6.4.0(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
       '@vitejs/plugin-vue':
-        specifier: ^6.1.2
+        specifier: 6.1.2
         version: 6.1.2(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(vue@3.5.48(typescript@7.1.2))
       '@vue/test-utils':
-        specifier: ^2.6.0
-        version: 2.6.0(@vue/compiler-dom@3.5.48)(@vue/server-renderer@3.5.47)(vue@3.5.48(typescript@7.1.2))
+        specifier: 2.6.0
+        version: 2.6.0(@vue/compiler-dom@3.5.49)(@vue/server-renderer@3.5.47)(vue@3.5.48(typescript@7.1.2))
       jsdom:
-        specifier: ^31.3.0
+        specifier: 31.3.0
         version: 31.3.0(@noble/hashes@2.5.0)
       react:
-        specifier: ^19.3.1
+        specifier: 19.3.1
         version: 19.3.1
       react-dom:
-        specifier: ^19.3.1
+        specifier: 19.3.1
         version: 19.3.1(react@19.3.1)
       reflect-metadata:
-        specifier: ^0.2.2
+        specifier: 0.2.2
         version: 0.2.2
       svelte:
-        specifier: ^5.63.1
+        specifier: 5.64.0
         version: 5.64.0
       typescript:
-        specifier: ^7.1.2
+        specifier: 7.1.2
         version: 7.1.2
       vitest:
-        specifier: ^5.1.2
+        specifier: 5.1.2
         version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.3.0(@noble/hashes@2.5.0))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
       vue:
-        specifier: ^3.5.48
+        specifier: 3.5.48
         version: 3.5.48(typescript@7.1.2)
       zod:
-        specifier: ^4.6.7
+        specifier: 4.6.7
         version: 4.6.7
 
   packages/codegen-extension:
@@ -180,23 +180,23 @@ importers:
         specifier: 1.0.2
         version: 1.0.2(@nestjs/common@12.8.0(reflect-metadata@0.2.2)(rxjs@7.8.2))(tsx@4.23.16)(typescript@7.1.2)
       '@types/node':
-        specifier: ^26.6.12
+        specifier: 26.6.12
         version: 26.6.12
       typescript:
-        specifier: ^7.1.2
+        specifier: 7.1.2
         version: 7.1.2
       vitest:
-        specifier: ^5.1.2
+        specifier: 5.1.2
         version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.3.0(@noble/hashes@2.5.0))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
 
   packages/core:
     dependencies:
       '@dudousxd/nestjs-diagnostics':
-        specifier: ^0.13.0 || ^1.0.0
+        specifier: 1.0.1
         version: 1.0.1(@nestjs/common@12.8.0(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.8.0(@nestjs/common@12.8.0(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@12.8.0)(reflect-metadata@0.2.2)(rxjs@7.8.2))(reflect-metadata@0.2.2)
     devDependencies:
       '@fastify/cookie':
-        specifier: ^11.1.6
+        specifier: 11.1.6
         version: 11.1.6
       '@nestjs/authentication':
         specifier: 1.1.0
@@ -205,73 +205,73 @@ importers:
         specifier: 1.0.0
         version: 1.0.0(@nestjs/authentication@1.1.0(@nestjs/common@12.8.0(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.8.0(@nestjs/common@12.8.0(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@12.8.0)(reflect-metadata@0.2.2)(rxjs@7.8.2))(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/common@12.8.0(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.8.0(@nestjs/common@12.8.0(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@12.8.0)(reflect-metadata@0.2.2)(rxjs@7.8.2))(reflect-metadata@0.2.2)(rxjs@7.8.2)
       '@nestjs/common':
-        specifier: ^12.8.0
+        specifier: 12.8.0
         version: 12.8.0(reflect-metadata@0.2.2)(rxjs@7.8.2)
       '@nestjs/core':
-        specifier: ^12.8.0
+        specifier: 12.8.0
         version: 12.8.0(@nestjs/common@12.8.0(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@12.8.0)(reflect-metadata@0.2.2)(rxjs@7.8.2)
       '@nestjs/platform-express':
-        specifier: ^12.8.0
+        specifier: 12.8.0
         version: 12.8.0(@nestjs/common@12.8.0(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.8.0)(rxjs@7.8.2)
       '@nestjs/platform-fastify':
-        specifier: ^12.8.0
+        specifier: 12.8.0
         version: 12.8.0(@nestjs/common@12.8.0(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.8.0(@nestjs/common@12.8.0(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@12.8.0)(reflect-metadata@0.2.2)(rxjs@7.8.2))(rxjs@7.8.2)
       '@nestjs/testing':
-        specifier: ^12.8.0
+        specifier: 12.8.0
         version: 12.8.0(@nestjs/common@12.8.0(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.8.0(@nestjs/common@12.8.0(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@12.8.0)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@12.8.0(@nestjs/common@12.8.0(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.8.0)(rxjs@7.8.2))
       '@types/cookie-parser':
-        specifier: ^1.4.10
+        specifier: 1.4.10
         version: 1.4.10(@types/express@5.0.6)
       '@types/ejs':
-        specifier: ^3.1.5
+        specifier: 3.1.5
         version: 3.1.5
       '@types/express':
-        specifier: ^5.0.6
+        specifier: 5.0.6
         version: 5.0.6
       '@types/node':
-        specifier: ^26.6.12
+        specifier: 26.6.12
         version: 26.6.12
       '@types/pug':
-        specifier: ^2.0.10
+        specifier: 2.0.10
         version: 2.0.10
       '@types/supertest':
-        specifier: ^7.2.1
+        specifier: 7.2.1
         version: 7.2.1
       cookie-parser:
-        specifier: ^1.4.7
+        specifier: 1.4.7
         version: 1.4.7
       ejs:
-        specifier: ^7.0.2
+        specifier: 7.0.2
         version: 7.0.2
       express:
-        specifier: ^5.3.0
+        specifier: 5.3.0
         version: 5.3.0
       fastify:
-        specifier: ^5.12.10
+        specifier: 5.12.10
         version: 5.12.10
       handlebars:
-        specifier: ^4.7.10
+        specifier: 4.7.10
         version: 4.7.10
       liquidjs:
-        specifier: ^10.31.2
+        specifier: 10.31.2
         version: 10.31.2
       pug:
-        specifier: ^3.0.4
+        specifier: 3.0.4
         version: 3.0.4
       reflect-metadata:
-        specifier: ^0.2.2
+        specifier: 0.2.2
         version: 0.2.2
       rxjs:
-        specifier: ^7.8.2
+        specifier: 7.8.2
         version: 7.8.2
       supertest:
-        specifier: ^7.3.2
+        specifier: 7.3.2
         version: 7.3.2
       typescript:
-        specifier: ^7.1.2
+        specifier: 7.1.2
         version: 7.1.2
       vitest:
-        specifier: ^5.1.2
+        specifier: 5.1.2
         version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.3.0(@noble/hashes@2.5.0))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
 
   packages/testing:
@@ -280,40 +280,40 @@ importers:
         specifier: workspace:*
         version: link:../core
       '@nestjs/common':
-        specifier: ^12.8.0
+        specifier: 12.8.0
         version: 12.8.0(reflect-metadata@0.2.2)(rxjs@7.8.2)
       '@nestjs/core':
-        specifier: ^12.8.0
+        specifier: 12.8.0
         version: 12.8.0(@nestjs/common@12.8.0(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@12.8.0)(reflect-metadata@0.2.2)(rxjs@7.8.2)
       '@nestjs/platform-express':
-        specifier: ^12.8.0
+        specifier: 12.8.0
         version: 12.8.0(@nestjs/common@12.8.0(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.8.0)(rxjs@7.8.2)
       '@nestjs/testing':
-        specifier: ^12.8.0
+        specifier: 12.8.0
         version: 12.8.0(@nestjs/common@12.8.0(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.8.0(@nestjs/common@12.8.0(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@12.8.0)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@12.8.0(@nestjs/common@12.8.0(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.8.0)(rxjs@7.8.2))
       '@types/node':
-        specifier: ^26.6.12
+        specifier: 26.6.12
         version: 26.6.12
       '@types/supertest':
-        specifier: ^7.2.1
+        specifier: 7.2.1
         version: 7.2.1
       express:
-        specifier: ^5.3.0
+        specifier: 5.3.0
         version: 5.3.0
       reflect-metadata:
-        specifier: ^0.2.2
+        specifier: 0.2.2
         version: 0.2.2
       rxjs:
-        specifier: ^7.8.2
+        specifier: 7.8.2
         version: 7.8.2
       supertest:
-        specifier: ^7.3.2
+        specifier: 7.3.2
         version: 7.3.2
       typescript:
-        specifier: ^7.1.2
+        specifier: 7.1.2
         version: 7.1.2
       vitest:
-        specifier: ^5.1.2
+        specifier: 5.1.2
         version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.3.0(@noble/hashes@2.5.0))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
 
   packages/vite:
@@ -329,37 +329,37 @@ importers:
         specifier: workspace:*
         version: link:../core
       '@nestjs/common':
-        specifier: ^12.8.0
+        specifier: 12.8.0
         version: 12.8.0(reflect-metadata@0.2.2)(rxjs@7.8.2)
       '@nestjs/core':
-        specifier: ^12.8.0
+        specifier: 12.8.0
         version: 12.8.0(@nestjs/common@12.8.0(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@12.8.0)(reflect-metadata@0.2.2)(rxjs@7.8.2)
       '@types/express':
-        specifier: ^5.0.6
+        specifier: 5.0.6
         version: 5.0.6
       '@types/node':
-        specifier: ^26.6.12
+        specifier: 26.6.12
         version: 26.6.12
       '@vitejs/plugin-react':
-        specifier: ^6.4.0
+        specifier: 6.4.0
         version: 6.4.0(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
       express:
-        specifier: ^5.3.0
+        specifier: 5.3.0
         version: 5.3.0
       typescript:
-        specifier: ^7.1.2
+        specifier: 7.1.2
         version: 7.1.2
       vite:
-        specifier: ^8.4.6
+        specifier: 8.4.6
         version: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
       vitest:
-        specifier: ^5.1.2
+        specifier: 5.1.2
         version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.3.0(@noble/hashes@2.5.0))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
 
   website:
     dependencies:
       '@orama/orama':
-        specifier: ^3.1.18
+        specifier: 3.1.18
         version: 3.1.18
       fumadocs-core:
         specifier: ^17.0.8
@@ -371,32 +371,32 @@ importers:
         specifier: ^17.0.8
         version: 17.0.8(@types/mdx@2.0.14)(@types/react@19.3.4)(fumadocs-core@17.0.8(@fumari/oxc-wasm@0.1.0(@oxc-project/types@0.164.0))(@mdx-js/mdx@3.1.1)(@types/estree-jsx@1.0.5)(@types/hast@3.0.5)(@types/mdast@4.0.4)(@types/react@19.3.4)(lucide-react@1.97.0(@types/react@19.3.4)(react@19.3.1))(next@16.5.3(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(shiki@4.6.1)(zod@4.6.7))(next@16.5.3(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)
       lucide-react:
-        specifier: ^1.96.0
+        specifier: 1.97.0
         version: 1.97.0(@types/react@19.3.4)(react@19.3.1)
       next:
-        specifier: '>=16.3.6'
+        specifier: 16.5.3
         version: 16.5.3(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react:
-        specifier: ^19.3.1
+        specifier: 19.3.1
         version: 19.3.1
       react-dom:
-        specifier: ^19.3.1
+        specifier: 19.3.1
         version: 19.3.1(react@19.3.1)
       tailwind-merge:
-        specifier: ^3.7.3
+        specifier: 3.7.3
         version: 3.7.3
       zod:
-        specifier: ^4.6.7
+        specifier: 4.6.7
         version: 4.6.7
     devDependencies:
       '@tailwindcss/postcss':
-        specifier: ^4.3.5
+        specifier: 4.3.5
         version: 4.3.5
       '@types/mdx':
-        specifier: ^2.0.14
+        specifier: 2.0.14
         version: 2.0.14
       '@types/node':
-        specifier: ^26.6.12
+        specifier: 26.6.12
         version: 26.6.12
       '@types/react':
         specifier: 19.3.4
@@ -405,16 +405,16 @@ importers:
         specifier: 19.3.0
         version: 19.3.0(@types/react@19.3.4)
       postcss:
-        specifier: '>=8.5.23'
+        specifier: 8.5.35
         version: 8.5.35
       serve:
-        specifier: ^14.2.8
+        specifier: 14.2.8
         version: 14.2.8
       tailwindcss:
-        specifier: ^4.3.5
+        specifier: 4.3.5
         version: 4.3.5
       typescript:
-        specifier: ^7.1.2
+        specifier: 7.1.2
         version: 7.1.2
 
 packages:
@@ -1084,7 +1084,7 @@ packages:
   '@inertiajs/core@3.12.0':
     resolution: {integrity: sha512-lYJ/6LBHZaLfkUfClIlu01uYtBvaJcwopypMTiqTndlO29nK2WhCW4CaFPlpA2CsXz7xm0ZqwSAVdQC2v7fJYw==}
     peerDependencies:
-      axios: '>=1.18.0'
+      axios: 1.23.0
     peerDependenciesMeta:
       axios:
         optional: true
@@ -1092,7 +1092,7 @@ packages:
   '@inertiajs/core@3.2.0':
     resolution: {integrity: sha512-9HXCyI8GjwN/KK3KSYZifuncZPc3jioDe/jDQVFZEJJEn89lhaE5+ope3l6sI+GaLLTs0MSZcOhyizlA5L7lig==}
     peerDependencies:
-      axios: '>=1.18.0'
+      axios: 1.23.0
     peerDependenciesMeta:
       axios:
         optional: true
@@ -1137,8 +1137,8 @@ packages:
       '@laravel/echo-vue':
         optional: true
 
-  '@isaacs/nonrecursive-glob-match@1.1.14':
-    resolution: {integrity: sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q==}
+  '@isaacs/nonrecursive-glob-match@1.1.15':
+    resolution: {integrity: sha512-k5L4bTNYePBv0vodIwXOLYyhJRHKI+V0imNgqVNZSAPf7m7Lsrt+4LwmiPAUAkFeNl/d5/V9c59S/IPSreedNg==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -2294,11 +2294,17 @@ packages:
   '@vue/compiler-core@3.5.48':
     resolution: {integrity: sha512-CmXQCSb3UJMwFzkKU1fHj6q/Ab36BsNwfSmeHF1L1DRNVGwkzOhVoIFtNb3oro0E24OoZWKp2mAe/LYi3wPFjg==}
 
+  '@vue/compiler-core@3.5.49':
+    resolution: {integrity: sha512-J41dAuwyX0yCQMtQefvxhAR5Jr+Blt6o2OVIk7ilKq+1eE2knS4MHbc3hOblFIG8Nxky6tkm9DdHXzooJk6diA==}
+
   '@vue/compiler-dom@3.5.47':
     resolution: {integrity: sha512-FSRyMXkIo+qfYNAUFpPipSvXzsbH7uQ2cIcNIk4/kpcSwoy2osIIrVyuPNG1vW6Anvf6kU8Oib+iYs2hBRoikA==}
 
   '@vue/compiler-dom@3.5.48':
     resolution: {integrity: sha512-KDOIgoJuUh6kyFpNLG7My2dqSZqlPetdjT7sFXa5WjVgWK07DlBDK17gqhb7uct/OEaxDJ9+CbQKVFbmDZiGEQ==}
+
+  '@vue/compiler-dom@3.5.49':
+    resolution: {integrity: sha512-yu6wfxHqYtIzbZjDYa2OaWdFIu02Dq3MHC9grs6KWCqQFooIyoUsayaw1/ZxXDSKRO9XHkD5aJN8JZtZrhFJQg==}
 
   '@vue/compiler-sfc@3.5.48':
     resolution: {integrity: sha512-rrjRGfB2DJ46s65ZY7dXjsxaG44inSUEemPYp06WibTFQib8+7lm/eRWuvg5eOT/8+xK/24CFKHg3nihJLvxFQ==}
@@ -2309,11 +2315,17 @@ packages:
   '@vue/compiler-ssr@3.5.48':
     resolution: {integrity: sha512-rxudMgbXZf8jf0/mUsCtEZd8i/M12aaShdDArimKTMq52saExdGsCR33yt7ylSJHwDFVF3WZp/IGnfRCAMFN1Q==}
 
+  '@vue/compiler-ssr@3.5.49':
+    resolution: {integrity: sha512-CHKscVttNy2VmTAu7RzC9NF9K71kbFhpm3nTscC9aHF8RJ4Z7kJltTLXWmlJbcPkoqoGyjdmbfhuFY8eAibewg==}
+
   '@vue/reactivity@3.5.47':
     resolution: {integrity: sha512-6iuspHOyn9yenqhwELQiOeBa+JX3bpLVadwg8cwNkslqcOJZHuSUsbF7EUw92nV4ifKjZzF78EQnLThHwOnfAA==}
 
   '@vue/reactivity@3.5.48':
     resolution: {integrity: sha512-WRxdFLPq8nEx7/jMx69G36OE42K5eTqTYu/2j0Bq+CnaCnMWluWRrFTLCKzu5hVC/tTBwVvAElhR2weLnViY/g==}
+
+  '@vue/reactivity@3.5.49':
+    resolution: {integrity: sha512-ySUqRl38T1dd1JcWVnOh+bwsgjoldqGvagZw5BFZQtYWTa5XjNlIPGl4LaJUefqF1+k9g5z33SCUQP4KoTEfyg==}
 
   '@vue/runtime-core@3.5.47':
     resolution: {integrity: sha512-hd5oji/0YlB14d4kLvma8nj9q0ltYuWLS9Oi7IBNdqhNTPNxzmMRi4iRfI6X7I6uf6a7GtD7PZYdGZb/9fvixw==}
@@ -2321,14 +2333,23 @@ packages:
   '@vue/runtime-core@3.5.48':
     resolution: {integrity: sha512-aYR0CwrCpmObCzv/zAVmXTHGYmwANgobZohLw7AHP8Ixctcm3pIv62P8FgYgn0SiZfqFQeXURYQckf0sBbIyWg==}
 
+  '@vue/runtime-core@3.5.49':
+    resolution: {integrity: sha512-PUVOn0ZmzGfLr6zfVK+qD8gVDX/Vr55+Y6znTyhGERMac2ArgSn3+v6J+IXGUWH9b7zdZvsmAlbhgPY0hp0SzQ==}
+
   '@vue/runtime-dom@3.5.47':
     resolution: {integrity: sha512-uESQlsglAWF40lkSuO9Ymto+NCagWP1DbLpZpMvXNCV+AADqxuH5aaxJruy//Yuy0Vt2th/25PYcEawPl3YnBw==}
 
   '@vue/runtime-dom@3.5.48':
     resolution: {integrity: sha512-vypjP3sRZAfzfIjLjeFp2u7qwtQpuQFaML1fuXt6lRuYl5L5ssuJESHLO/nO9i5L5vBr3brf0Cd+7gqImeYu+A==}
 
+  '@vue/runtime-dom@3.5.49':
+    resolution: {integrity: sha512-b02f4zLCXCfixaF2xcP/I7QAFDV+XBdyWjlrqO73RYheQLNstJlN5PYU5TD29dkkbF3UqakWRfFVpEiBRmy4Jg==}
+
   '@vue/server-renderer@3.5.47':
     resolution: {integrity: sha512-WoHtOIi0msvWk85150TcCEWdKfeEcPO2wo8yQ0lWi1UWiNjiVWi+5ZKYhO4gHe4D5Nb0uBVBzZJOtJfS+JAstA==}
+
+  '@vue/server-renderer@3.5.49':
+    resolution: {integrity: sha512-m6AZjZBYd3PZGlzPYqQzpNwANIYMPjqIR9vtlDXi8LuZwcmEnxEnIohjlwDtgSS+TuOKEf3pnYPyIVl3kUP8xw==}
 
   '@vue/shared@3.5.47':
     resolution: {integrity: sha512-MrIBiAoWPEs9NBg2ZElTghaUMDfpVL+Zbogw31saY9vmHXShBncOAUzuYkAVASRWB3AsDhgCcn8L9LDG7Lez2Q==}
@@ -2336,11 +2357,14 @@ packages:
   '@vue/shared@3.5.48':
     resolution: {integrity: sha512-ikUHOOKXU+tw2kbPWqEh++rIOXac/ruO7RCEn+iQV0QrtwZUTdBrfmx+i54QyNXLMx5FKxtXcX8jJolwA1WVgw==}
 
+  '@vue/shared@3.5.49':
+    resolution: {integrity: sha512-XxgBK8CBq/sUY5Mp7g2HIdYkQMbC4ov3zxIwDMBy6QPU0Qs4YqcamxLL9MBYKbA/NO9bHrQeEkga5Un1SBbRWg==}
+
   '@vue/test-utils@2.6.0':
     resolution: {integrity: sha512-kTB6s2p34cA/xXSpt17G0enU9A3F3pdm+o5GZgE3WGXXXpXJ5SVBsRhgCJNCc+ekGAzY0T7Hjyo5yEfwencBlg==}
     peerDependencies:
       '@vue/compiler-dom': 3.x
-      '@vue/server-renderer': '>=3.5.42'
+      '@vue/server-renderer': 3.5.49
       vue: 3.x
     peerDependenciesMeta:
       '@vue/server-renderer':
@@ -2489,8 +2513,8 @@ packages:
     resolution: {integrity: sha512-j//dBVuyacJbvW+tvZ9HuH03fZ46QcaKvvhZickZqtB271DxJ7SNRSNxrV/dZX0085m7hISRZWbzWlJvx/rHSg==}
     engines: {node: '>=14.16'}
 
-  brace-expansion@5.1.5:
-    resolution: {integrity: sha512-+yXzsV+RwvCAGqV8W0WILg2cuoFtwpbbgup8JMlffopXf4sr/IJIewUK3tzaoO7oapMGKT4OEBFOh6bvxIy3rA==}
+  brace-expansion@5.1.6:
+    resolution: {integrity: sha512-5lEFQ+l0ycwynRkc7f9Cny32Pe2tmBvE2G7qtlXR+bFo270j9N0v5pUDuJQDzbzFPwVjEEijs70FMeAnv4bsSw==}
     engines: {node: 20 || >=22}
 
   braces@3.0.3:
@@ -2501,7 +2525,7 @@ packages:
     resolution: {integrity: sha512-3WrrOuZiyaaZPWiEt4G3+IffISVC9HYlWueJEBWED4ZH4aIAC2PnkdnuRrR94M+w6yGWn4AglWtJtBI8YqvgoA==}
     engines: {node: ^12.20.0 || ^14.13.1 || >=16.0.0}
     peerDependencies:
-      esbuild: '>=0.28.1'
+      esbuild: 0.28.2
 
   busboy@1.6.0:
     resolution: {integrity: sha512-8SFQbg/0hQ9xy3UNTB0YEnsNBbWfhf7RtnzpL7TkBiTBRfrQ9Fxcnz7VJsleJpyp6rVLvXiuORqjlHi5q+PYuA==}
@@ -3060,7 +3084,7 @@ packages:
       flexsearch: '*'
       lucide-react: '*'
       meilisearch: '>=0.50.0 <1.0.0'
-      next: '>=16.3.6'
+      next: 16.5.3
       react: ^19.2.0
       react-dom: ^19.2.0
       react-router: 7.x.x || 8.x.x
@@ -3124,7 +3148,7 @@ packages:
       '@vitejs/plugin-rsc': ^0.5.34
       fumadocs-core: ^16.18.3 || ^17.0.0
       mdast-util-directive: '*'
-      next: '>=16.3.6'
+      next: 16.5.3
       react: ^19.2.0
       rolldown: '*'
       satteri: ^0.11.7
@@ -3159,7 +3183,7 @@ packages:
       '@types/mdx': '*'
       '@types/react': '*'
       fumadocs-core: 17.0.8
-      next: '>=16.3.6'
+      next: 16.5.3
       react: ^19.2.0
       react-dom: ^19.2.0
       takumi-js: '*'
@@ -3416,7 +3440,7 @@ packages:
   laravel-precognition@2.0.0:
     resolution: {integrity: sha512-dmA4HGc9m+TsVNsJs9/XQBI8u6j7coilN+qKkBuhuXQzH3HypwS/c5dFQ4UqUGjBbcxIM7zdk91kM/SRZwIvWQ==}
     peerDependencies:
-      axios: '>=1.18.0'
+      axios: 1.23.0
     peerDependenciesMeta:
       axios:
         optional: true
@@ -3424,7 +3448,7 @@ packages:
   laravel-precognition@2.1.1:
     resolution: {integrity: sha512-Wg05+puJ5qiNsE8rdO5JmSiqQ2xcEf7442AIZiDhZg1JyPOePv5SSCu0fO7z7LqmJcPMxNNuOIcZd6UatEmYug==}
     peerDependencies:
-      axios: '>=1.18.0'
+      axios: 1.23.0
     peerDependenciesMeta:
       axios:
         optional: true
@@ -3791,8 +3815,8 @@ packages:
     resolution: {integrity: sha512-I9jwMn07Sy/IwOj3zVkVik2JTvgpaykDZEigL6Rx6N9LbMywwUSMtxET+7lVoDLLd3O3IXwJwvuuns8UB/HeAg==}
     engines: {node: '>=4'}
 
-  minimatch@11.0.31:
-    resolution: {integrity: sha512-0VVQGntbs5RFfnaw6ANgBB/l2Vxwxah4TK+yhXnTkpSpnQiBksd+msHqiZj3qhn3iTwZpFWTXZPfnOQCMTtcfA==}
+  minimatch@11.0.33:
+    resolution: {integrity: sha512-c3tJtUdqWVMukGJK5Zuw5Ch4dWm3iUYV6+dnHEiAoXedMbXpXBJiP21ZOiUOlYQmsgvORlVZih5gVlDqGQ0ddw==}
     engines: {node: 20 || >=22}
 
   minimatch@3.1.5:
@@ -4002,7 +4026,7 @@ packages:
     engines: {node: '>= 18'}
     peerDependencies:
       jiti: '>=1.21.0'
-      postcss: '>=8.5.23'
+      postcss: 8.5.35
       tsx: ^4.8.1
       yaml: ^2.4.2
     peerDependenciesMeta:
@@ -4577,7 +4601,7 @@ packages:
     peerDependencies:
       '@microsoft/api-extractor': ^7.36.0
       '@swc/core': ^1
-      postcss: '>=8.5.23'
+      postcss: 8.5.35
       typescript: '>=4.5.0'
     peerDependenciesMeta:
       '@microsoft/api-extractor':
@@ -4730,7 +4754,7 @@ packages:
     peerDependencies:
       '@types/node': ^20.19.0 || >=22.12.0
       '@vitejs/devtools': ^0.7.1 || ^0.8.0 || ^0.9.0
-      esbuild: '>=0.28.1'
+      esbuild: 0.28.2
       jiti: '>=1.21.0'
       less: ^4.0.0
       sass: ^1.70.0
@@ -5479,7 +5503,7 @@ snapshots:
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       es-toolkit: 1.54.0
-      laravel-precognition: 2.0.0
+      laravel-precognition: 2.1.1
 
   '@inertiajs/react@3.12.0(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
@@ -5522,7 +5546,7 @@ snapshots:
     transitivePeerDependencies:
       - axios
 
-  '@isaacs/nonrecursive-glob-match@1.1.14': {}
+  '@isaacs/nonrecursive-glob-match@1.1.15': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
@@ -6175,7 +6199,7 @@ snapshots:
 
   '@ts-morph/common@0.30.0':
     dependencies:
-      minimatch: 11.0.31
+      minimatch: 11.0.33
       path-browserify: 1.0.1
       tinyglobby: 0.2.17
 
@@ -6427,6 +6451,7 @@ snapshots:
       entities: 7.0.1
       estree-walker: 2.0.2
       source-map-js: 1.3.0
+    optional: true
 
   '@vue/compiler-core@3.5.48':
     dependencies:
@@ -6436,15 +6461,29 @@ snapshots:
       estree-walker: 2.0.2
       source-map-js: 1.3.0
 
+  '@vue/compiler-core@3.5.49':
+    dependencies:
+      '@babel/parser': 7.29.20
+      '@vue/shared': 3.5.49
+      entities: 7.0.1
+      estree-walker: 2.0.2
+      source-map-js: 1.3.0
+
   '@vue/compiler-dom@3.5.47':
     dependencies:
       '@vue/compiler-core': 3.5.47
       '@vue/shared': 3.5.47
+    optional: true
 
   '@vue/compiler-dom@3.5.48':
     dependencies:
       '@vue/compiler-core': 3.5.48
       '@vue/shared': 3.5.48
+
+  '@vue/compiler-dom@3.5.49':
+    dependencies:
+      '@vue/compiler-core': 3.5.49
+      '@vue/shared': 3.5.49
 
   '@vue/compiler-sfc@3.5.48':
     dependencies:
@@ -6462,29 +6501,46 @@ snapshots:
     dependencies:
       '@vue/compiler-dom': 3.5.47
       '@vue/shared': 3.5.47
+    optional: true
 
   '@vue/compiler-ssr@3.5.48':
     dependencies:
       '@vue/compiler-dom': 3.5.48
       '@vue/shared': 3.5.48
 
+  '@vue/compiler-ssr@3.5.49':
+    dependencies:
+      '@vue/compiler-dom': 3.5.49
+      '@vue/shared': 3.5.49
+
   '@vue/reactivity@3.5.47':
     dependencies:
       '@vue/shared': 3.5.47
+    optional: true
 
   '@vue/reactivity@3.5.48':
     dependencies:
       '@vue/shared': 3.5.48
 
+  '@vue/reactivity@3.5.49':
+    dependencies:
+      '@vue/shared': 3.5.49
+
   '@vue/runtime-core@3.5.47':
     dependencies:
       '@vue/reactivity': 3.5.47
       '@vue/shared': 3.5.47
+    optional: true
 
   '@vue/runtime-core@3.5.48':
     dependencies:
       '@vue/reactivity': 3.5.48
       '@vue/shared': 3.5.48
+
+  '@vue/runtime-core@3.5.49':
+    dependencies:
+      '@vue/reactivity': 3.5.49
+      '@vue/shared': 3.5.49
 
   '@vue/runtime-dom@3.5.47':
     dependencies:
@@ -6492,6 +6548,7 @@ snapshots:
       '@vue/runtime-core': 3.5.47
       '@vue/shared': 3.5.47
       csstype: 3.2.4
+    optional: true
 
   '@vue/runtime-dom@3.5.48':
     dependencies:
@@ -6500,19 +6557,36 @@ snapshots:
       '@vue/shared': 3.5.48
       csstype: 3.2.4
 
+  '@vue/runtime-dom@3.5.49':
+    dependencies:
+      '@vue/reactivity': 3.5.49
+      '@vue/runtime-core': 3.5.49
+      '@vue/shared': 3.5.49
+      csstype: 3.2.4
+
   '@vue/server-renderer@3.5.47':
     dependencies:
       '@vue/compiler-ssr': 3.5.47
       '@vue/runtime-dom': 3.5.47
       '@vue/shared': 3.5.47
+    optional: true
 
-  '@vue/shared@3.5.47': {}
+  '@vue/server-renderer@3.5.49':
+    dependencies:
+      '@vue/compiler-ssr': 3.5.49
+      '@vue/runtime-dom': 3.5.49
+      '@vue/shared': 3.5.49
+
+  '@vue/shared@3.5.47':
+    optional: true
 
   '@vue/shared@3.5.48': {}
 
-  '@vue/test-utils@2.6.0(@vue/compiler-dom@3.5.48)(@vue/server-renderer@3.5.47)(vue@3.5.48(typescript@7.1.2))':
+  '@vue/shared@3.5.49': {}
+
+  '@vue/test-utils@2.6.0(@vue/compiler-dom@3.5.49)(@vue/server-renderer@3.5.47)(vue@3.5.48(typescript@7.1.2))':
     dependencies:
-      '@vue/compiler-dom': 3.5.48
+      '@vue/compiler-dom': 3.5.49
       js-beautify: 2.1.0
       vue: 3.5.48(typescript@7.1.2)
       vue-component-type-helpers: 3.4.2
@@ -6647,14 +6721,14 @@ snapshots:
     dependencies:
       ansi-align: 3.0.1
       camelcase: 7.0.1
-      chalk: 5.0.1
+      chalk: 5.6.2
       cli-boxes: 3.0.0
       string-width: 5.1.2
       type-fest: 2.19.0
       widest-line: 4.0.1
       wrap-ansi: 8.1.0
 
-  brace-expansion@5.1.5:
+  brace-expansion@5.1.6:
     dependencies:
       balanced-match: 4.0.4
 
@@ -6920,7 +6994,7 @@ snapshots:
     dependencies:
       '@one-ini/wasm': 0.2.3
       commander: 15.1.0
-      minimatch: 11.0.31
+      minimatch: 11.0.33
       verkit: 0.5.0
 
   ee-first@1.1.1: {}
@@ -7350,7 +7424,7 @@ snapshots:
 
   glob@15.0.20:
     dependencies:
-      minimatch: 11.0.31
+      minimatch: 11.0.33
       path-scurry: 4.1.8
 
   gopd@1.2.0: {}
@@ -8224,14 +8298,14 @@ snapshots:
 
   min-indent@1.0.1: {}
 
-  minimatch@11.0.31:
+  minimatch@11.0.33:
     dependencies:
-      '@isaacs/nonrecursive-glob-match': 1.1.14
-      brace-expansion: 5.1.5
+      '@isaacs/nonrecursive-glob-match': 1.1.15
+      brace-expansion: 5.1.6
 
   minimatch@3.1.5:
     dependencies:
-      brace-expansion: 5.1.5
+      brace-expansion: 5.1.6
 
   minimist@1.2.8: {}
 
@@ -9418,7 +9492,7 @@ snapshots:
       '@vue/compiler-dom': 3.5.48
       '@vue/compiler-sfc': 3.5.48
       '@vue/runtime-dom': 3.5.48
-      '@vue/server-renderer': 3.5.47
+      '@vue/server-renderer': 3.5.49
       '@vue/shared': 3.5.48
     optionalDependencies:
       typescript: 7.1.2
